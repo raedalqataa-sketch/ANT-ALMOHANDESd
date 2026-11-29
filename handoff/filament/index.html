@@ -1,0 +1,11 @@
+<style>*{margin:0}canvas{display:block}</style><canvas id="c"></canvas><script src="package/filament.js"></script><script>
+Filament.init([],async()=>{try{
+let F=Filament,e=F.Engine.create(c),s=e.createScene(),ent=()=>F.EntityManager.get().create(),cam=e.createCamera(ent()),r=e.createRenderer(),v=e.createView(),sc=e.createSwapChain();
+let w=Number(location.search.slice(1))||1920,h=w*9/16;c.width=w;c.height=h;v.setViewport([0,0,w,h]);v.setCamera(cam);v.setScene(s);
+let [eye,target,d]=await(await fetch('camera.json')).json();cam.lookAt(eye,target,[0,1,0]);cam.setProjectionFov(2*Math.atan(18/43)*180/Math.PI,w/h,.1,d*160,F.Camera$Fov.HORIZONTAL);
+r.setClearOptions({clear:true,clearColor:[.68,.78,.85,1]});
+for(let [dir,i,sh] of [[[-18,-17,-12],100000,true],[[1,-1,1],24000,false]]){let light=ent();F.LightManager.Builder(F.LightManager$Type.DIRECTIONAL).direction(dir).intensity(i).castShadows(sh).build(e,light);s.addEntity(light)}
+let loader=e.createAssetLoader(),a=loader.createAsset(new Uint8Array(await(await fetch('villa.glb')).arrayBuffer()));await new Promise(resolve=>a.loadResources(resolve,null,location.href));for(let x of a.getEntities())s.addEntity(x);
+requestAnimationFrame(()=>{r.render(sc,v);e.execute();window.png=c.toDataURL();window.ok=true;});
+}catch(err){window.problem=String(err) }})
+</script>
