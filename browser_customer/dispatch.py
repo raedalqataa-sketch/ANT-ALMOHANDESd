@@ -57,10 +57,11 @@ def dispatch(path, payload, snapshot, emit):
     body = json.loads(payload)
     if url.path.startswith(CONCEPTS) and isinstance(body, dict):
         session = (body.get("editor_revision") or {}).get("session_id", "")
+    # Keep Python JSON opaque in JavaScript so 1.0 is never rewritten as 1.
     if snapshot and SESSION.fullmatch(session):
         for name, content in json.loads(snapshot).items():
             if re.fullmatch(r"session\.json|revision-[0-9]+\.json", name):
-                editor._atomic(editor._folder(session) / name, content)
+                editor._atomic(editor._folder(session) / name, json.loads(content))
 
     def progress(percent, detail, *_):
         emit(json.dumps({"percent": percent, "detail": detail}, ensure_ascii=False))
@@ -78,7 +79,7 @@ def dispatch(path, payload, snapshot, emit):
         folder = editor._folder(sid)
         reply["session"] = sid
         reply["snapshot"] = {
-            name: json.loads((folder / name).read_text())
+            name: (folder / name).read_text()
             for name in ("session.json", f"revision-{result['version']}.json")
         }
     return json.dumps(reply, ensure_ascii=False, allow_nan=False)
