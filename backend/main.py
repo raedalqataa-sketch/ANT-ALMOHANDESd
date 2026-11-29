@@ -131,7 +131,7 @@ def rectangle_frontend():
 
 @app.get('/')
 def frontend():
-    return RedirectResponse('/composition/?strategy=clustered')
+    return RedirectResponse('/journey/')
 
 from fastapi.staticfiles import StaticFiles
 app.mount('/assets',StaticFiles(directory=ROOT/'frontend'),name='assets')

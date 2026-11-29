@@ -47,3 +47,6 @@ jobs:
       - name: Confirm runtime engineering modules import
         run: |
           docker run --rm --entrypoint python ant-almohandes:ci -c "import ortools, shapely, networkx, cv2, pypdf, pypdfium2, ezdxf; print('Engineering imports OK')"
+      - name: Verify customer entry inside production image
+        run: |
+          docker run --rm --entrypoint python ant-almohandes:ci -c "from fastapi.testclient import TestClient; from backend.main import app; c = TestClient(app); r = c.get('/'); assert r.status_code == 200 and r.url.path == '/journey/' and '/journey/' in r.history[0].headers['location']; assert c.get('/api/health').json()['status'] == 'ok'; assert c.get('/journey/app.mjs').is_success"
