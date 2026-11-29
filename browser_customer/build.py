@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 from lovable_integration.browser_dependencies import prepare_browser_dependencies
-from mobile_probe.build_bundle import build as build_runtime
+from mobile_probe.build_bundle import build as build_runtime, fetch
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
@@ -23,6 +23,11 @@ ROUTES = re.compile(r"""(?<=["'`])/(?:composition|editor|facades|massing|assets)
 def build(output, prefix):
     engine = output / "engine"
     build_runtime(engine, EXTRA_PURE, extra_runtime=("ssl",))
+    earcut = "https://cdn.jsdelivr.net/npm/earcut@2.2.4/"
+    fetch(earcut + "dist/earcut.min.js", engine / "earcut.js",
+          "1444195270d4358ef8dd1a448074f555d7ac3c83c850f5648b611ea1d2090ff3")
+    fetch(earcut + "LICENSE", engine / "EARCUT-LICENSE",
+          "cd661c432ea8243974e6fde6fc433ebee3e96525ca8b66321b9d9971674ede60")
     manifest = engine / "manifest.json"
     prepare_browser_dependencies(engine / "runtime", engine / "wheels", manifest, manifest)
     (engine / "index.html").unlink()

@@ -11,6 +11,8 @@ from assl.openings_009 import wall_cut
 from .classical_facade import add_portal, stair_pilasters, terrace_railings
 from .geometry import net_shape, shape
 
+_browser_triangulator = None
+
 WINDOW_SILL_M = .9
 WINDOW_HEAD_M = DOOR_HEAD_M = 2.15
 
@@ -20,6 +22,24 @@ STYLES = (
     ("mediterranean", "متوسطي", "مدخل مقوّس وسقف مائل بلون القرميد", "#f1dfc4", "#ab543c"),
     ("classical", "كلاسيكي مبسّط", "مدخل كلاسيكي متعدد الطبقات وكرانيش وإطارات بارزة", "#e5dfd4", "#b0a08a"),
 )
+
+
+def _browser_triangles(part):
+    """Triangulate a polygon with holes on the browser's older GEOS runtime."""
+    vertices, holes = [], []
+    for index, ring in enumerate((part.exterior, *part.interiors)):
+        if index:
+            holes.append(len(vertices))
+        vertices.extend(list(ring.coords)[:-1])
+    coordinates = [value for point in vertices for value in point]
+    indices = _browser_triangulator(coordinates, holes)
+    triangles = [Polygon([vertices[index] for index in indices[offset:offset + 3]])
+                 for offset in range(0, len(indices), 3)]
+    union = unary_union(triangles)
+    if union.symmetric_difference(part).area > 1e-6:
+        raise ValueError("MASSING_TRIANGULATION_INCOMPLETE")
+    return [shapely.geometry.polygon.orient(triangle, 1) for triangle in triangles
+            if triangle.area > 0]
 
 
 class Mesh:
@@ -35,8 +55,12 @@ class Mesh:
             if part.geom_type != "Polygon" or part.area < 1e-8:
                 continue
             part = shapely.geometry.polygon.orient(part, 1)
-            triangles = (list(triangulator(part).geoms) if triangulator
-                         else [item for item in triangulate(part) if part.covers(item)])
+            if triangulator:
+                triangles = list(triangulator(part).geoms)
+            elif _browser_triangulator is not None:
+                triangles = _browser_triangles(part)
+            else:
+                triangles = [item for item in triangulate(part) if part.covers(item)]
             if abs(sum(t.area for t in triangles)-part.area) > 1e-6:
                 raise ValueError("MASSING_TRIANGULATION_INCOMPLETE")
             for triangle in triangles:

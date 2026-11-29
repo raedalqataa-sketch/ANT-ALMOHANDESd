@@ -1,5 +1,7 @@
 "use strict";
-importScripts("./runtime/pyodide.js");
+importScripts("./runtime/pyodide.js", "./earcut.js");
+
+self.antTriangulate = (coordinates, holes) => self.earcut(coordinates.toJs(), holes.toJs(), 2);
 
 async function initialize() {
   const manifest = await (await fetch("./manifest.json")).json();
@@ -23,6 +25,10 @@ with zipfile.ZipFile('/engine.zip') as archive:
     archive.extractall('/project')
 sys.path.insert(0, '/project')
 from browser_customer.dispatch import dispatch
+from assl.strategies import styled_massing
+from js import antTriangulate
+styled_massing._browser_triangulator = lambda coordinates, holes: antTriangulate(coordinates, holes).to_py()
+
 `);
   return python.globals.get("dispatch");
 }
