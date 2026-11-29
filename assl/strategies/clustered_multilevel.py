@@ -321,14 +321,22 @@ def level_windows(enclosed, doors, thickness):
 
 
 def family_proposals(brief, max_results, progress=None, *, upper_program=None, transferred_suite=None, terrace_side="east"):
-    """Generate one default stack or two specified functional arrangements."""
+    """Search bounded, distinct bedroom wing distributions for one brief."""
     proposals, failures = [], []
     program = (upper_program or UpperFloorProgram()).model_dump()
     groups = ((1, 1, 0), (0, 1, 1)) if program["children"] == 2 else (
         FAMILY_PROFILES[0][0], FAMILY_PROFILES[1][0],
     )
-    profiles = groups if max_results == 2 else (None,)
+    profiles = groups if max_results >= 2 else (None,)
+    if max_results == 3:
+        additional = ((0, 2, 0), (1, 0, 1), (2, 0, 0)) if program["children"] == 2 else (
+            (0, 2, 1), (1, 2, 0), (2, 0, 1),
+        )
+        profiles += additional
     for index, group in enumerate(profiles):
+        if len(proposals) == max_results:
+            break
+
         def report(percent, detail):
             progress((100 * index + percent) // len(profiles), detail)
 

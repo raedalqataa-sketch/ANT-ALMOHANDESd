@@ -917,6 +917,10 @@ window.addEventListener("beforeunload", (e) => {
     e.returnValue = "";
   }
 });
+if (new URLSearchParams(location.search).get("from")==="journey") {
+  $("back-to-composition").href="/journey/";
+  $("back-to-composition").textContent="العودة إلى مقارنة المساقط";
+}
 const sid = new URLSearchParams(location.search).get("session");
 if (sid)
   busy(async () => {

@@ -98,6 +98,8 @@ def _composition_result(brief, max_results, first_floor, upper_program, fit_acti
                 "status":"REJECT_AND_REPLAN", "requested_results":max_results, "proposals":[],
                 "failures":[{"reason":"BUILDABLE_ENVELOPE_BELOW_SEARCH_SCOPE"}],
             }, brief)
+    if max_results == 3 and (not first_floor or fit_action):
+        raise ValueError("THREE_ALTERNATIVES_REQUIRE_FAMILY_STACK")
     if fit_action:
         if not isinstance(brief, VillaBrief):
             raise ValueError("RECOVERY_REQUIRES_SITE")
@@ -116,7 +118,7 @@ def _composition_result(brief, max_results, first_floor, upper_program, fit_acti
 
 
 @router.post('/concepts/clustered')
-def clustered_concepts(brief: CompositionBrief, max_results:int=Query(default=1,ge=1,le=2),
+def clustered_concepts(brief: CompositionBrief, max_results:int=Query(default=1,ge=1,le=3),
                        first_floor: bool = False,
                        upper_program: Annotated[UpperFloorProgram, Depends()] = None,
                        fit_action: Literal["adapt", "vertical"] | None = None):
@@ -128,7 +130,7 @@ def clustered_concepts(brief: CompositionBrief, max_results:int=Query(default=1,
 
 @router.post('/concepts/clustered/stream')
 def stream_clustered(brief: CompositionBrief, first_floor: bool = False,
-                     max_results: int = Query(default=1, ge=1, le=2),
+                     max_results: int = Query(default=1, ge=1, le=3),
                      upper_program: Annotated[UpperFloorProgram, Depends()] = None,
                      fit_action: Literal["adapt", "vertical"] | None = None):
     from .progress_stream import stream_work

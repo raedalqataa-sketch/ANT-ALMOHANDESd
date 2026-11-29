@@ -35,6 +35,9 @@ async function load() {
     get("back").textContent = "العودة إلى المحرّر";
     get("back").href = "/editor?session=" + request.editor_revision.session_id;
   }
+  if (!request.editor_revision && new URLSearchParams(location.search).get("from")==="journey") {
+    get("back").href="/journey/";
+  }
   progress.start();
   const project = await streamRequest("/api/v3/concepts/facades/stream",request,progress.update);
   verifyPlanIdentity(project, identity);
