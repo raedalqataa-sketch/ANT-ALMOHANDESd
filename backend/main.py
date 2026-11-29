@@ -1,5 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field, ConfigDict
 from pathlib import Path
 from uuid import uuid4
@@ -131,7 +131,7 @@ def rectangle_frontend():
 
 @app.get('/')
 def frontend():
-    return FileResponse(ROOT/'frontend'/'studio.html')
+    return RedirectResponse('/composition/?strategy=clustered')
 
 from fastapi.staticfiles import StaticFiles
 app.mount('/assets',StaticFiles(directory=ROOT/'frontend'),name='assets')
