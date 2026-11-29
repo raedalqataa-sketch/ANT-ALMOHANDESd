@@ -52,7 +52,7 @@ def test_text_and_table_programs_generate_without_site_constraints():
             assert "setbacks" not in plan["brief_snapshot"]
         rendered_facades = client.post("/api/v3/concepts/facades", json={"proposal":plan})
         assert rendered_facades.status_code == 200
-        assert len(rendered_facades.json()["options"]) == 2
+        assert len(rendered_facades.json()["options"]) == 3
         record_result("text-without-site", data)
 
 
@@ -88,7 +88,7 @@ def test_vertical_option_preserves_linked_suite_and_editor_validates_both_levels
     upper = {r["id"]:r for r in plan["rooms_by_floor"][1]}
     for request, target in (("bedroom","upper-master"), ("bathroom","upper-master-wc")):
         assert net_shape(upper[target], brief.wall_thickness).area >= transfer[request]["min_area"]-1e-6
-    assert len(concept_facades(PlanSource(proposal=plan))["options"]) == 2
+    assert len(concept_facades(PlanSource(proposal=plan))["options"]) == 3
 
     monkeypatch.setattr(editor, "STORE", tmp_path)
     initial = editor.create_session(editor.Create(proposal=plan))

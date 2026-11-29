@@ -89,22 +89,25 @@ function viewer(canvas) {
 async function load() {
   const {request, identity, query} = planSource();
   const facadeStyle = new URLSearchParams(location.search).get("style");
-  const selectedFacade = !renderPage && facadeStyle !== null;
+  const identityKey = new URLSearchParams(location.search).get("identity");
+  const selectedFacade = facadeStyle !== null;
+  const fullQuery = location.search;
   if (selectedFacade) {
     const selection = JSON.parse(sessionStorage.getItem(facadeChoiceKey(query, facadeStyle)));
     if (selection?.style !== facadeStyle) throw Error("اختر الواجهة قبل فتح الكتلة.");
     request.facade_choice = selection;
-    get("back-to-plans").href = "/facades/" + query;
-    get("back-to-plans").textContent = "العودة إلى الواجهات";
-    get("style-heading").textContent = "طراز الواجهة المختارة";
-    get("save").hidden = true;
+    if (identityKey) request.regional_identity = identityKey;
+    if (!renderPage) get("back-to-plans").href = "/facades/" + query;
+    if (!renderPage) get("back-to-plans").textContent = "العودة إلى الواجهات";
+    if (!renderPage) get("style-heading").textContent = "طراز الواجهة المختارة";
+    if (!renderPage) get("save").hidden = true;
   }
   progress.start();
   const project=await streamRequest("/api/v3/concepts/massing/stream",request,progress.update);
   verifyPlanIdentity(project, identity);
   const choiceKey="ant-massing-style:"+(identity ? identity.version_id+":" : "")+project.revision;
   const choiceStorage=identity ? sessionStorage : localStorage;
-  const saved=selectedFacade ? facadeStyle : choiceStorage.getItem(choiceKey);
+  const saved=selectedFacade ? (identityKey || facadeStyle) : choiceStorage.getItem(choiceKey);
   if (renderPage) {
     project.styles=project.styles.filter(style=>style.id===saved);
     if (!project.styles.length) throw Error("اختر الطراز قبل فتح الرندر.");
@@ -130,7 +133,9 @@ async function load() {
   status.textContent="المسقط المختار · عدد الأدوار "+project.floors+" · مراجعة "+project.revision.slice(0,10);
   if (renderPage) {
     get("render-style").textContent=active.title+" · زاوية التصوير";
-    get("back-to-styles").href="/massing/"+query;
+    get("back-to-styles").href="/massing/"+fullQuery;
+    const savedCamera=sessionStorage.getItem("ant-camera:"+fullQuery);
+    if(savedCamera) camera=JSON.parse(savedCamera);
     configureCapture(project, request, identity, active);
   } else {
     function select(style) {
@@ -159,7 +164,8 @@ async function load() {
     get("save").onclick=()=>{
       try {
         choiceStorage.setItem(choiceKey,active.id);
-        location.href="/render/"+query;
+        sessionStorage.setItem("ant-camera:"+fullQuery,JSON.stringify(camera));
+        location.href="/render/"+fullQuery;
       } catch {
         get("choice").textContent="تعذّر حفظ الطراز في هذا المتصفح.";
       }

@@ -11,8 +11,12 @@
   <header><a id="back" href="/composition/?strategy=clustered">العودة إلى المساقط</a><strong>أنت المهندس</strong></header>
   <main>
     <h1>الواجهات المعمارية</h1>
-    <p id="status" role="status">جارٍ توليد مقترحَي الواجهات من المسقط المختار…</p>
-    <section id="comparison" hidden aria-label="مقارنة مقترحَي الواجهات">
+    <p id="status" role="status">جارٍ توليد ثلاثة تكوينات للواجهات من المسقط المختار…</p>
+    <div id="phase-progress" class="generation-progress" hidden>
+  <div id="phase-ring" class="progress-ring" role="progressbar" aria-label="تقدم العملية" aria-valuemin="0" aria-valuemax="100"><strong id="phase-percent"></strong></div>
+  <div><span id="phase-detail"></span><div id="phase-elapsed"></div></div>
+</div>
+    <section id="comparison" hidden aria-label="مقارنة ثلاثة تكوينات للواجهات">
       <div class="facade-tools">
         <div id="directions" role="group" aria-label="جهة الواجهة"></div>
         <p id="levels"></p>

@@ -44,6 +44,7 @@ def build(output, prefix):
         for name in source.namelist():
             if name.startswith(("backend/", "frontend/")) or name in runtime_data:
                 archive.writestr(name, source.read(name))
+        archive.write(ROOT / "frontend/facades/identities.json", "frontend/facades/identities.json")
         archive.write(HERE / "dispatch.py", "browser_customer/dispatch.py")
         for folder in ("assl", "quality_review"):
             for file in sorted((ROOT / folder).rglob("*.py")):

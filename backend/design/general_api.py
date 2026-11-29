@@ -171,13 +171,14 @@ class PlanSource(Strict):
 
 
 class FacadeChoice(Strict):
-    style: Literal["modern", "classical"]
+    style: Literal["modern", "classical", "najdi"]
     revision: str = Field(pattern=r"^[a-f0-9]{64}$")
     mesh_revision: str = Field(pattern=r"^[a-f0-9]{64}$")
     proposal_id: str
 
 
 class MassingRequest(PlanSource):
+    regional_identity: str | None = Field(default=None, max_length=40)
     facade_choice: FacadeChoice | None = None
 
 
@@ -210,18 +211,33 @@ def _massing_for_request(request, progress=None):
         if mesh_fingerprint(style) != choice.mesh_revision:
             raise HTTPException(409, "FACADE_MESH_MISMATCH")
         style["mesh_revision"] = choice.mesh_revision
+    if request.regional_identity is not None:
+        from assl.strategies.regional_identity import apply_identity, catalog
+        if choice is None or request.regional_identity not in catalog():
+            raise HTTPException(422, "INVALID_REGIONAL_IDENTITY_SELECTION")
+        model["styles"] = [apply_identity(style, plan, request.regional_identity)]
     return {**model, **identity}
 
 
 @router.post('/concepts/facades')
 def concept_facades(request: PlanSource):
+    return _facades_for_request(request)
+
+
+@router.post('/concepts/facades/stream')
+def stream_facades(request: PlanSource):
+    from .progress_stream import stream_work
+    return stream_work(lambda progress: _facades_for_request(request, progress))
+
+
+def _facades_for_request(request, progress=None):
     from assl.strategies.elevations import FACADE_STYLES, build_elevations
     from shapely.errors import ShapelyError
 
-    plan, identity = _plan_for_request(request, None)
-    model = _build_massing(plan, style_ids=FACADE_STYLES)
+    plan, identity = _plan_for_request(request, progress)
+    model = _build_massing(plan, progress, style_ids=FACADE_STYLES)
     try:
-        return {**build_elevations(plan, model), **identity}
+        return {**build_elevations(plan, model, progress), **identity}
     except (ValueError, TypeError, KeyError, IndexError, ShapelyError) as exc:
         raise HTTPException(422, str(exc)) from exc
 

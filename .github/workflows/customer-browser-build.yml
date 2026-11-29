@@ -44,8 +44,3 @@ jobs:
             sleep 1
           done
           python -m browser_customer.smoke "http://127.0.0.1:8000/${GITHUB_REPOSITORY#*/}"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ant-customer-browser
-          path: site/${{ github.event.repository.name }}
-          include-hidden-files: true

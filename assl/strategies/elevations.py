@@ -11,7 +11,7 @@ from assl.openings_009 import opening_fits
 from .geometry import exposed_edges, shape
 from .styled_massing import DOOR_HEAD_M, WINDOW_HEAD_M, WINDOW_SILL_M, mesh_fingerprint
 
-FACADE_STYLES = ("modern", "classical")
+FACADE_STYLES = ("modern", "classical", "najdi")
 # (horizontal axis/sign, depth axis/sign). Larger depth faces the viewer.
 VIEWS = {
     "south": (0, 1, 1, -1),
@@ -124,21 +124,22 @@ def opening_references(proposal):
     return references
 
 
-def build_elevations(proposal, model):
+def build_elevations(proposal, model, progress=None):
     references = opening_references(proposal)
     height = proposal["brief_snapshot"]["floor_height"]
+    options = []
+    total = len(model["styles"]) * len(VIEWS)
+    for style in model["styles"]:
+        views = {}
+        for side in VIEWS:
+            views[side] = {"surfaces": elevation_surfaces(style["faces"], side), "openings": references[side]}
+            if progress:
+                done = len(options)*len(VIEWS) + len(views)
+                progress(65 + 33*done//total, f"اكتمل إسقاط {done} من {total}")
+        options.append({key: style[key] for key in ("id", "title", "caption")} |
+                       {"mesh_revision": mesh_fingerprint(style), "views": views})
     return {
         "proposal_id": model["proposal_id"], "revision": model["revision"], "units": model["units"],
         "entrance_face": proposal["brief_snapshot"]["entrance_face"],
-        "levels_m": [floor*height for floor in range(model["floors"]+1)],
-        "options": [
-            {key: style[key] for key in ("id", "title", "caption")} | {
-                "mesh_revision": mesh_fingerprint(style),
-                "views": {
-                    side: {"surfaces": elevation_surfaces(style["faces"], side), "openings": references[side]}
-                    for side in VIEWS
-                }
-            }
-            for style in model["styles"]
-        ],
+        "levels_m": [floor*height for floor in range(model["floors"]+1)], "options": options,
     }

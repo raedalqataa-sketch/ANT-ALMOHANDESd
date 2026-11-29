@@ -29,6 +29,8 @@ def _handle(url, body, progress):
         )
     if path == CONCEPTS + "program-draft":
         return concepts.composition_program_draft(concepts.CompositionDescription.model_validate(body))
+    if path == CONCEPTS + "facades/stream":
+        return concepts._facades_for_request(concepts.PlanSource.model_validate(body), progress)
     if path == CONCEPTS + "facades":
         return concepts.concept_facades(concepts.PlanSource.model_validate(body))
     if path == CONCEPTS + "massing/stream":

@@ -28,9 +28,11 @@ def smoke(base_url, executable):
         page.locator("#apply-edits").click()
         expect(page).to_have_url(re.compile("/facades/"), timeout=120_000)
         expect(page.locator("#status")).not_to_contain_text("جارٍ توليد", timeout=120_000)
-        assert page.locator("#options article").count() == 2, page.locator("#status").inner_text()
-        print("Saved plan revision produced two facade options", flush=True)
+        assert page.locator("#options article").count() == 3, page.locator("#status").inner_text()
+        print("Saved plan revision produced three facade options", flush=True)
         page.locator("#options article button").first.click()
+        expect(page.locator(".gallery button")).to_have_count(22)
+        page.locator(".gallery button").last.click()
         expect(page).to_have_url(re.compile("/massing/"), timeout=90_000)
         expect(page.locator("#workspace")).to_be_visible(timeout=120_000)
         assert not api_requests, api_requests

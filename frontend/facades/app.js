@@ -1,7 +1,12 @@
+import {streamRequest} from "/composition/stream.mjs";
+import {createProgressView} from "/composition/progress-view.mjs";
 import {facadeChoiceKey, planSource, verifyPlanIdentity} from "/composition/selected-plan.mjs";
 
 const get = id => document.getElementById(id);
 const sideNames = {south:"الجنوبية", north:"الشمالية", east:"الشرقية", west:"الغربية"};
+
+const progress = createProgressView({container:get("phase-progress"),ring:get("phase-ring"),
+  value:get("phase-percent"),detail:get("phase-detail"),elapsed:get("phase-elapsed")});
 
 function drawing(view, bounds, label) {
   const svgNS = "http://www.w3.org/2000/svg";
@@ -30,11 +35,8 @@ async function load() {
     get("back").textContent = "العودة إلى المحرّر";
     get("back").href = "/editor?session=" + request.editor_revision.session_id;
   }
-  const response = await fetch("/api/v3/concepts/facades", {
-    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(request)
-  });
-  const project = await response.json();
-  if (!response.ok) throw Error(typeof project.detail === "string" ? project.detail : "تعذّر توليد الواجهات.");
+  progress.start();
+  const project = await streamRequest("/api/v3/concepts/facades/stream",request,progress.update);
   verifyPlanIdentity(project, identity);
   const cards = project.options.map(option => {
     const card = document.createElement("article");
@@ -47,7 +49,7 @@ async function load() {
     const choose = document.createElement("button");
     choose.type = "button";
     choose.className = "primary";
-    choose.textContent = "اختيار " + option.title + " واستعراض الكتلة";
+    choose.textContent = "اختيار " + option.title + " واختيار الهوية";
     choose.onclick = () => {
       try {
         sessionStorage.setItem(facadeChoiceKey(query, option.id), JSON.stringify({
@@ -56,7 +58,7 @@ async function load() {
         }));
         const params = new URLSearchParams(query);
         params.set("style", option.id);
-        location.href = "/massing/?" + params;
+        location.href = "/facades/identity.html?" + params;
       } catch {
         get("status").textContent = "تعذّر حفظ اختيار الواجهة في هذا المتصفح.";
       }
@@ -97,6 +99,7 @@ async function load() {
   get("levels").textContent = "مناسيب الأرضيات والسقف · " + project.levels_m.map(z => "+" + z.toFixed(2)).join(" / ") + " م";
   get("status").textContent = "المسقط المختار · مراجعة " + project.revision.slice(0,10);
   get("comparison").hidden = false;
+  progress.complete();
 }
 
-load().catch(error => { get("status").textContent = error.message; });
+load().catch(error => { progress.fail(); get("status").textContent = error.message; });
