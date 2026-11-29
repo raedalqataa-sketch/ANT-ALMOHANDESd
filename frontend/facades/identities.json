@@ -5,7 +5,7 @@
     "name": "عِمَارَة مرتفعات أبها",
     "summary": "كتلة متماسكة بقاعدة حجرية وواجهات طينية تعترضها صفوف الرقف لحمايتها من المطر.",
     "source": "https://architsaudi.dasc.gov.sa/ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7%D8%AA-%D8%A3%D8%A8%D9%87%D8%A7",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/%D9%82%D8%B5%D8%B1_%D8%B4%D8%AF%D8%A7_-_%D9%82%D8%B5%D8%B1_%D8%A3%D8%A8%D9%88_%D9%85%D9%84%D8%AD%D8%A9_%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A_%D9%81%D9%8A_%D8%A3%D8%A8%D9%87%D8%A7.jpg/330px-%D9%82%D8%B5%D8%B1_%D8%B4%D8%AF%D8%A7_-_%D9%82%D8%B5%D8%B1_%D8%A3%D8%A8%D9%88_%D9%85%D9%84%D8%AD%D8%A9_%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A_%D9%81%D9%8A_%D8%A3%D8%A8%D9%87%D8%A7.jpg",
+    "image": "photos/abha.webp",
     "detail": "bands",
     "wall": "#a17e62",
     "accent": "#686354",
@@ -18,7 +18,7 @@
     "name": "عِمَارَة جزر فرسان",
     "summary": "أفنية وفتحات واسعة في كتل مرجانية منخفضة؛ يتركز نحت الجص حول المداخل.",
     "source": "https://architsaudi.dasc.gov.sa/ar/farsan-islands-architecture",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/AlRifa%27i_House_02.jpg/330px-AlRifa%27i_House_02.jpg",
+    "image": "photos/farasan.webp",
     "detail": "frame",
     "wall": "#e4d4ba",
     "accent": "#faf1dc",
@@ -31,10 +31,12 @@
     "name": "عِمَارَة أصدار عسير",
     "summary": "كتل حجرية رأسية متقاربة على المنحدر؛ تبرز إطارات النوافذ الفاتحة على الحجر الداكن.",
     "source": "https://architsaudi.dasc.gov.sa/ar/asdar-asir-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%B9%D8%B3%D9%8A%D8%B1.png?itok=eqlBQ6eb",
+    "image": "photos/asdar.webp",
     "detail": "frame",
     "wall": "#74685c",
-    "accent": "#ebe2cd"
+    "accent": "#ebe2cd",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Rijal_Alma_village_from_the_inside%2C_2021.jpg",
+    "image_label": "مباني قرية رجال ألمع في عسير · Richard Mortel · CC BY 2.0"
   },
   {
     "id": "bisha",
@@ -42,10 +44,12 @@
     "name": "عِمَارَة بيشة الصحراوية",
     "summary": "كتل طينية أفقية تلتف حول فناء وتقل فتحاتها على الشارع.",
     "source": "https://architsaudi.dasc.gov.sa/ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%A8%D9%8A%D8%B4%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D9%88%D9%8A%D8%A9",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%A8%D9%8A%D8%B4%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D9%88%D9%8A%D8%A9.png?itok=6KSdNNh1",
+    "image": "photos/bisha.webp",
     "detail": "parapet",
     "wall": "#bd9367",
-    "accent": "#d9b98b"
+    "accent": "#d9b98b",
+    "image_source": "https://architsaudi.dasc.gov.sa/sites/default/files/2026-03/Architectural%20Design%20Guidelines-02_Bisha_Desert.pdf",
+    "image_label": "مبنى طيني تقليدي من أمثلة عمارة بيشة الصحراوية · دليل العمارة السعودية"
   },
   {
     "id": "east-najd",
@@ -53,10 +57,12 @@
     "name": "العِمَارَة النجدية الشرقية",
     "summary": "فناء محاط بكتل طينية مصمتة تعلوها دروة مثلثة الحواف.",
     "source": "https://architsaudi.dasc.gov.sa/ar/eastern-najdi-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D8%AC%D8%AF%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9.png?itok=JGbENQpx",
+    "image": "photos/east-najd.webp",
     "detail": "teeth",
     "wall": "#c5a078",
-    "accent": "#efe2c5"
+    "accent": "#efe2c5",
+    "image_source": "https://architsaudi.dasc.gov.sa/sites/default/files/2026-03/Architectural%20Design%20Guidelines-05_Eastern_Najdi_compressed.pdf#page=7",
+    "image_label": "قصر العالي في قرية العليا · دليل العمارة السعودية"
   },
   {
     "id": "tihama-coast",
@@ -64,10 +70,12 @@
     "name": "عِمَارَة ساحل تهامة",
     "summary": "تتجاور مساكن القصب والبيوت الحجرية المنخفضة؛ تسمح الفتحات العريضة بمرور نسيم البحر.",
     "source": "https://architsaudi.dasc.gov.sa/ar/tihamah-coastal-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%A7%D8%AD%D9%84%20%D8%AA%D9%87%D8%A7%D9%85%D8%A9.png?itok=sM3M64D0",
+    "image": "photos/tihama-coast.webp",
     "detail": "frame",
     "wall": "#e0ceb2",
-    "accent": "#bb9777"
+    "accent": "#bb9777",
+    "image_source": "https://architsaudi.dasc.gov.sa/sites/default/files/2025-12/ADG_TuhamaCoast.pdf",
+    "image_label": "برج حجري من أمثلة عمارة ساحل تهامة · دليل العمارة السعودية"
   },
   {
     "id": "tihama-hills",
@@ -75,7 +83,7 @@
     "name": "عِمَارَة سفوح تهامة",
     "summary": "تجمعات حجرية متقاربة وسقوف مستوية تنتهي بسترة بارزة، مع فتحات خارجية محدودة.",
     "source": "https://architsaudi.dasc.gov.sa/ar/tihamah-hills-architecture",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/%D9%82%D8%B1%D9%8A%D8%A9_%D8%B0%D9%8A_%D8%B9%D9%8A%D9%86_%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB%D9%8A%D8%A9.jpg/330px-%D9%82%D8%B1%D9%8A%D8%A9_%D8%B0%D9%8A_%D8%B9%D9%8A%D9%86_%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB%D9%8A%D8%A9.jpg",
+    "image": "photos/tihama-hills.webp",
     "detail": "parapet",
     "wall": "#998778",
     "accent": "#d9c6ae",
@@ -88,10 +96,12 @@
     "name": "عِمَارَة ريف المدينة المنورة",
     "summary": "قاعدة من الحجر الرمادي تحت طابق ترابي؛ تبرز الأعتاب فوق فتحات صغيرة.",
     "source": "https://architsaudi.dasc.gov.sa/ar/rural-medina-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B1%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9.png?itok=OTDasMgq",
+    "image": "photos/rural-medina.webp",
     "detail": "lintel",
     "wall": "#b39275",
-    "accent": "#695d4f"
+    "accent": "#695d4f",
+    "image_source": "https://architsaudi.dasc.gov.sa/sites/default/files/2026-03/Architectural%20Design%20Guidelines-06_Madinah_Rural.pdf",
+    "image_label": "مدخل مبنى بقاعدة حجرية وجدار طيني في ريف المدينة · دليل العمارة السعودية"
   },
   {
     "id": "tabuk-coast",
@@ -99,10 +109,12 @@
     "name": "عِمَارَة ساحل تبوك",
     "summary": "واجهات مستطيلة فاتحة من الحجر المرجاني، وأعتاب ظاهرة ولمسات خشبية زرقاء.",
     "source": "https://architsaudi.dasc.gov.sa/ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%B3%D8%A7%D8%AD%D9%84-%D8%AA%D8%A8%D9%88%D9%83",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%B3%D8%A7%D8%AD%D9%84%20%D8%AA%D8%A8%D9%88%D9%83.png?itok=um62iedO",
+    "image": "photos/tabuk-coast.webp",
     "detail": "lintel",
     "wall": "#e4dcc9",
-    "accent": "#638896"
+    "accent": "#638896",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Rawashin_of_Al-Wajh%2C_Saudi_Arabia_%282026%29.jpg",
+    "image_label": "رواشين مبنى في البلدة القديمة بالوجه · مصور غير مسمى · CC BY-SA 4.0"
   },
   {
     "id": "hejazi",
@@ -110,7 +122,7 @@
     "name": "العِمَارَة الحجازية الساحلية",
     "summary": "تنتظم الرواشين الخشبية البارزة على الكتل الساحلية، فتظلل النوافذ وتمنح الواجهة عمقًا.",
     "source": "https://architsaudi.dasc.gov.sa/ar/hejazi-coastal-architecture",
-    "image": "https://whc.unesco.org/uploads/thumbs/site_1361_0012-1200-630-20200605161637-q70.webp",
+    "image": "photos/hejazi.webp",
     "detail": "screen",
     "wall": "#e4d8c4",
     "accent": "#825d43",
@@ -123,7 +135,7 @@
     "name": "العِمَارَة النجدية",
     "summary": "كتل طينية حول فناء؛ دروة مسننة وأشرطة فاتحة تحدد خط السطح.",
     "source": "https://architsaudi.dasc.gov.sa/ar/central-najdi-architecture",
-    "image": "https://whc.unesco.org/uploads/thumbs/site_1329_0027-1200-630-20230113124527-q70.webp",
+    "image": "photos/najd.webp",
     "detail": "teeth",
     "wall": "#bd986f",
     "accent": "#f1e1c4",
@@ -136,7 +148,7 @@
     "name": "عِمَارَة واحات الأحساء",
     "summary": "كتل واحية تستخدم الطين وخشب النخيل والأثل، وتوفر الأفنية والظلال انتقالًا بين الداخل والخارج.",
     "source": "https://architsaudi.dasc.gov.sa/ar/Al-Ahsa-oasis-architecture",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%A8%D9%8A%D8%B9%D8%A9_%D9%81%D9%8A_%D8%AD%D9%8A_%D8%A7%D9%84%D9%83%D9%88%D8%AA_-_%D8%A7%D9%84%D8%A3%D8%AD%D8%B3%D8%A7%D8%A1_%281%29.jpg/330px-%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%A8%D9%8A%D8%B9%D8%A9_%D9%81%D9%8A_%D8%AD%D9%8A_%D8%A7%D9%84%D9%83%D9%88%D8%AA_-_%D8%A7%D9%84%D8%A3%D8%AD%D8%B3%D8%A7%D8%A1_%281%29.jpg",
+    "image": "photos/ahsa.webp",
     "detail": "parapet",
     "wall": "#d4b18b",
     "accent": "#99785c",
@@ -149,10 +161,12 @@
     "name": "عِمَارَة الطائف",
     "summary": "مساكن جبلية تظهر فيها الشرفات والعناصر الخشبية البارزة على الواجهات.",
     "source": "https://architsaudi.dasc.gov.sa/ar/taif-highlands-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B7%D8%A7%D8%A6%D9%81.png?itok=N5_9Ikm3",
+    "image": "photos/taif.webp",
     "detail": "screen",
     "wall": "#d6c5b0",
-    "accent": "#8e7259"
+    "accent": "#8e7259",
+    "image_source": "https://commons.wikimedia.org/wiki/File:First2.jpg",
+    "image_label": "قصر شبرا في الطائف · Mmasudtu · CC BY-SA 4.0"
   },
   {
     "id": "najran",
@@ -160,10 +174,12 @@
     "name": "عِمَارَة نجران",
     "summary": "أبراج طينية على قاعدة حجرية، يضيق بعضها صعودًا وتؤكد الحواف الفاتحة تدرج الكتلة.",
     "source": "https://architsaudi.dasc.gov.sa/ar/najran-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D9%86%D8%AC%D8%B1%D8%A7%D9%86.png?itok=Qj_7Pmny",
+    "image": "photos/najran.webp",
     "detail": "bands",
     "wall": "#ac805c",
-    "accent": "#eadac0"
+    "accent": "#eadac0",
+    "image_source": "https://commons.wikimedia.org/wiki/File:Imarah_Palace.jpg",
+    "image_label": "قصر الإمارة في نجران · Richard Mortel · CC BY 2.0"
   },
   {
     "id": "sarawat",
@@ -171,10 +187,12 @@
     "name": "عِمَارَة جبال السروات",
     "summary": "كتل حجرية متضامة تستجيب للمنحدر؛ تبرز صلابة القاعدة والإيقاع الأفقي لمداميك الحجر.",
     "source": "https://architsaudi.dasc.gov.sa/ar/sarawat-mountains-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%AC%D8%A8%D8%A7%D9%84%20%D8%A7%D9%84%D8%B3%D8%B1%D8%A7%D9%88%D8%A7%D8%AA.png?itok=ACpcMojk",
+    "image": "photos/sarawat.webp",
     "detail": "bands",
     "wall": "#817668",
-    "accent": "#aba08c"
+    "accent": "#aba08c",
+    "image_source": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B1%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%B7%D8%A7%D9%88%D9%84%D8%A9_%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%AB%D9%8A%D8%A9.jpg",
+    "image_label": "قرية الأطاولة التراثية في الباحة · هيئة التراث · CC BY-SA 4.0"
   },
   {
     "id": "qatif",
@@ -182,7 +200,7 @@
     "name": "عِمَارَة القطيف",
     "summary": "أفنية داخل النسيج الواحي، وعقود نصف دائرية أو مدببة على واجهات مزخرفة.",
     "source": "https://architsaudi.dasc.gov.sa/ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D9%8A%D9%81-0",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/%D8%AD%D9%85%D8%A7%D9%85_%D8%A3%D8%A8%D9%88_%D9%84%D9%88%D8%B2%D8%A93.jpg/330px-%D8%AD%D9%85%D8%A7%D9%85_%D8%A3%D8%A8%D9%88_%D9%84%D9%88%D8%B2%D8%A93.jpg",
+    "image": "photos/qatif.webp",
     "detail": "frame",
     "wall": "#d1b997",
     "accent": "#f0dfc4",
@@ -195,10 +213,12 @@
     "name": "عِمَارَة المدينة المنورة",
     "summary": "كتل حضرية متجاورة تستعمل الرواشين لتظليل الفتحات المطلة على الشارع.",
     "source": "https://architsaudi.dasc.gov.sa/ar/inner-city-architecture",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-12/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9_0.png?itok=27ERwjKP",
+    "image": "photos/medina.webp",
     "detail": "screen",
     "wall": "#cfbfab",
-    "accent": "#776152"
+    "accent": "#776152",
+    "image_source": "https://architsaudi.dasc.gov.sa/sites/default/files/2025-12/ADG_05_Inner-Madinah_Handbook_Villa_Eng_11.pdf",
+    "image_label": "الرواشين فوق محال تجارية في صورة تاريخية للمدينة المنورة · دليل العمارة السعودية"
   },
   {
     "id": "east-coast",
@@ -206,10 +226,12 @@
     "name": "عِمَارَة الساحل الشرقي",
     "summary": "جدران مرجانية مكسوة بالجص، وظلال على الفتحات في مناخ الخليج الرطب.",
     "source": "https://architsaudi.dasc.gov.sa/ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A",
-    "image": "https://architsaudi.dasc.gov.sa/sites/default/files/styles/wide/public/2025-11/Screenshot%20from%202025-02-14%2015-21-45.png?itok=1Bbu53oy",
+    "image": "photos/east-coast.webp",
     "detail": "frame",
     "wall": "#e4daca",
-    "accent": "#c2af91"
+    "accent": "#c2af91",
+    "image_source": "https://architsaudi.dasc.gov.sa/sites/default/files/2025-12/250519_Low-Rise%20Handbook_East%20Coast.pdf",
+    "image_label": "شرفة خشبية على واجهة تقليدية من أمثلة الساحل الشرقي · دليل العمارة السعودية"
   },
   {
     "id": "north-najd",
@@ -217,7 +239,7 @@
     "name": "العِمَارَة النجدية الشمالية",
     "summary": "كتل طينية بجدران سميكة وفتحات صغيرة تنتهي بدروة مدرجة فوق السطح.",
     "source": "https://architsaudi.dasc.gov.sa/ar/northern-najdi-architecture",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Qishlah_2.jpg/330px-Qishlah_2.jpg",
+    "image": "photos/north-najd.webp",
     "detail": "steps",
     "wall": "#ba9776",
     "accent": "#e7d6bc",
@@ -230,10 +252,11 @@
     "name": "البيت البرجي الصنعاني",
     "summary": "مساكن برجية تتراكب أدوارها فوق قاعدة حجرية؛ تميز زخارف الجص الأبيض واجهات الآجر.",
     "source": "https://whc.unesco.org/en/list/385/",
-    "image": "https://whc.unesco.org/uploads/thumbs/site_0385_0018-1200-630-20151105162902-q70.webp",
+    "image": "photos/sanaa.webp",
     "detail": "bands",
     "wall": "#ac7354",
-    "accent": "#f4ead7"
+    "accent": "#f4ead7",
+    "image_source": "https://whc.unesco.org/en/list/385/"
   },
   {
     "id": "shibam",
@@ -241,10 +264,11 @@
     "name": "البيت الطيني البرجي في شبام حضرموت",
     "summary": "بيوت طينية برجية متلاصقة في وادي حضرموت، ترتفع فوق شوارع ضيقة ضمن نسيج كثيف.",
     "source": "https://whc.unesco.org/en/list/192/",
-    "image": "https://whc.unesco.org/uploads/thumbs/site_0192_0008-1200-630-20151105162946-q70.webp",
+    "image": "photos/shibam.webp",
     "detail": "parapet",
     "wall": "#bc9470",
-    "accent": "#ede1c8"
+    "accent": "#ede1c8",
+    "image_source": "https://whc.unesco.org/en/list/192/"
   },
   {
     "id": "zabid",
@@ -252,9 +276,10 @@
     "name": "البيت التهامي في زبيد",
     "summary": "بيوت منخفضة ذات أفنية في سهل تهامة، وتتركز زخارف الآجر والجص حول الواجهات والمداخل.",
     "source": "https://whc.unesco.org/en/list/611/",
-    "image": "https://whc.unesco.org/uploads/thumbs/site_0611_0024-1200-630-20150720152509-q70.webp",
+    "image": "photos/zabid.webp",
     "detail": "frame",
     "wall": "#d0b191",
-    "accent": "#f1e5d2"
+    "accent": "#f1e5d2",
+    "image_source": "https://whc.unesco.org/en/list/611/"
   }
 ]

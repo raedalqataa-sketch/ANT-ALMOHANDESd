@@ -42,7 +42,7 @@ async function load() {
       source.href = profile.source;
       source.target = "_blank";
       source.rel = "noreferrer";
-      source.textContent = "المرجع المعماري والصورة";
+      source.textContent = "المرجع المعماري";
       const imageLink = document.createElement("a");
       imageLink.href = profile.image_source || profile.source;
       imageLink.target = "_blank";
