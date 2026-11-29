@@ -52,15 +52,20 @@ class FreeLayoutSolverTests(unittest.TestCase):
         self.assertTrue(vestibule['guest_distributor'])
         self.assertNotIn('guest_distributor',core[0][0])
 
-    def test_unresolved_extra_guest_rooms_are_never_dropped(self):
+    def test_single_council_preserves_both_requested_guest_bathrooms(self):
         core=initial_core(20,25,1,.2)
         suite,issue=guest_suite([
             space('c','majlis',24,3.5,'guest'),
             space('b','bathroom',4,1.6,'guest'),
             space('b2','bathroom',4,1.6,'guest')],
             core[0][0],20,25,.2)
-        self.assertIsNone(suite)
-        self.assertEqual(issue,'UNSUPPORTED_GUEST_PROGRAM_UNRESOLVED')
+        self.assertIsNone(issue)
+        vestibule, = [r for r in suite if r.get('guest_distributor')]
+        rooms = [r for r in suite if not r.get('guest_distributor')]
+        self.assertCountEqual([r['request_id'] for r in rooms], ['c', 'b', 'b2'])
+        for room in rooms:
+            self.assertEqual(room['guest_entries'], ['c'])
+            self.assertGreaterEqual(edge_contact(room, vestibule), 1.2 - 1e-6)
 
     def test_anchors_require_real_wall_overlap(self):
         hall=rect(5,5,2.5,2.5)

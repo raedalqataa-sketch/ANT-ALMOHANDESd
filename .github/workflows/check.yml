@@ -1,7 +1,7 @@
 name: Check architectural drafts
 on:
   push:
-    branches: [main, production, deploy/render-client]
+    branches: [main, production, deploy/render-client, fix/render-production-gates]
   pull_request:
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
