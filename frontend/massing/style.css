@@ -34,3 +34,5 @@ button:disabled{opacity:.58;cursor:wait}
 .download{background:#285846;color:white;border-radius:8px;padding:7px 12px;text-decoration:none}
 #render-image{width:100%;display:block}
 [data-render-page] canvas{height:auto;aspect-ratio:16/9}
+
+.generation-progress[data-state="failed"] .progress-ring{display:none}

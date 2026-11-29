@@ -136,7 +136,7 @@ async function load() {
     get("back-to-styles").href="/massing/"+fullQuery;
     const savedCamera=sessionStorage.getItem("ant-camera:"+fullQuery);
     if(savedCamera) camera=JSON.parse(savedCamera);
-    configureCapture(project, request, identity, active);
+    configureCapture(project, active, center, diameter);
   } else {
     function select(style) {
       active=style;
@@ -216,7 +216,7 @@ async function load() {
   new ResizeObserver(paint).observe(canvas);
 }
 
-function configureCapture(project,request,identity,style) {
+function configureCapture(project,style,center,diameter) {
   const button=get("capture");
   let imageUrl;
   button.onclick=async()=>{
@@ -228,13 +228,9 @@ function configureCapture(project,request,identity,style) {
       yaw:Math.atan2(Math.sin(camera.yaw),Math.cos(camera.yaw)),pitch:camera.pitch,zoom:camera.zoom};
     const description=side?sides[side][1]:"المنظور الملتقط";
     try {
-      const image=await streamRequest("/api/v3/concepts/render/stream",{
-        ...request,version_id:identity?.version_id,revision:project.revision,style:style.id,camera:snapshot
-      },progress.update);
-      verifyPlanIdentity(image, identity);
-      if(image.revision!==project.revision||image.style!==style.id)throw Error("الصورة لا تطابق المراجعة المختارة.");
-      const bytes=Uint8Array.from(atob(image.image),character=>character.charCodeAt(0));
-      const nextUrl=URL.createObjectURL(new Blob([bytes],{type:"image/png"}));
+      const {captureFilament}=await import("/massing/browser-render.mjs");
+      const image=await captureFilament(style.faces,snapshot,center,diameter,progress.update);
+      const nextUrl=URL.createObjectURL(image.blob);
       const preview=get("render-image");
       preview.src=nextUrl;
       await preview.decode();
@@ -243,7 +239,7 @@ function configureCapture(project,request,identity,style) {
       const download=get("render-download");
       download.href=imageUrl;
       download.download="ANT-"+style.id+"-"+(side||"orbit")+"-"+project.revision.slice(0,10)+".png";
-      get("render-caption").textContent=style.title+" · "+description+" · "+image.width+" × "+image.height;
+      get("render-caption").textContent=style.title+" · "+description+" · Filament · "+image.width+" × "+image.height;
       get("render-result").hidden=false;
       progress.complete();
       get("phase-detail").textContent="اكتمل الرندر والصورة جاهزة للتحميل";
