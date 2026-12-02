@@ -1,0 +1,50 @@
+{
+  "priority": "family",
+  "shared_table": false,
+  "rooms": {
+    "Reception": [
+      34,
+      34
+    ],
+    "Majlis": [
+      56,
+      45
+    ],
+    "Living": [
+      55,
+      46
+    ],
+    "Dining": [
+      41,
+      36
+    ],
+    "Kitchen": [
+      37,
+      36
+    ],
+    "Bath": [
+      24,
+      21
+    ],
+    "Private hall": [
+      40,
+      20
+    ],
+    "Guest WC": [
+      20,
+      18
+    ],
+    "Bedroom 1": [
+      42,
+      40
+    ],
+    "Bedroom 2": [
+      40,
+      36
+    ]
+  },
+  "cap_m2": 160,
+  "forms": [
+    "straight"
+  ]
+}

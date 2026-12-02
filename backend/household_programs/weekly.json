@@ -1,0 +1,56 @@
+{
+  "priority": "hospitality",
+  "shared_table": true,
+  "rooms": {
+    "Reception": [
+      38,
+      40
+    ],
+    "Majlis": [
+      56,
+      48
+    ],
+    "Living": [
+      58,
+      52
+    ],
+    "Dining": [
+      46,
+      40
+    ],
+    "Kitchen": [
+      40,
+      36
+    ],
+    "Guest WC": [
+      22,
+      18
+    ],
+    "Private hall": [
+      52,
+      22
+    ],
+    "Bath": [
+      24,
+      23
+    ],
+    "Bedroom 1": [
+      44,
+      42
+    ],
+    "Bedroom 2": [
+      38,
+      40
+    ],
+    "Bedroom 3": [
+      39,
+      37
+    ]
+  },
+  "cap_m2": 205,
+  "forms": [
+    "chamfer",
+    "arc",
+    "polygon"
+  ]
+}

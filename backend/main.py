@@ -13,6 +13,8 @@ import arabic_reshaper
 from bidi.algorithm import get_display
 
 app = FastAPI(title='ANT ALMOHANDES - Prototype', version='0.4.1')
+from backend.household_api import router as household_router
+app.include_router(household_router)
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'outputs'; OUT.mkdir(exist_ok=True)
 pdfmetrics.registerFont(TTFont('Arabic',str(ROOT/'frontend'/'Latin.ttf')))

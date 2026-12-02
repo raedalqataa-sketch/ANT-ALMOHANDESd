@@ -13,6 +13,18 @@
     <div><p class="eyebrow">استوديو تصميم الفيلا</p><h1>صمّم بيتًا لعائلتك</h1><p>حدّد احتياجات الأسرة، وقارن المساقط، ثم طوّر التصميم الذي يناسبك.</p></div>
     <svg class="blueprint" viewBox="0 0 250 185" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M35 150V65h55V32h120v51h-20v67h-49v-26H97v26ZM90 65v59m0-59h50v59m0-58h50m-93 84h44M35 98h55m50 0h50" stroke-width="2"/><path d="M20 22v144h210M18 30h210M18 152h210M35 16v152M210 16v152" stroke-dasharray="3 5"/><path d="M43 74h38v15H43zm110-30h43v12h-43zm2 67h23v26h-23z" opacity=".55"/></g></svg>
   </section>
+  <section class="card" id="household">
+  <h2>مساقط الدور الأرضي</h2>
+  <form id="household-form">
+    <label for="house-program">برنامج الأسرة</label>
+    <select id="house-program"><option value="weekly">ضيافة أسبوعية وطعام مشترك</option><option value="economic">فيلا اقتصادية</option><option value="extended">أسرة ممتدة مع مجلس نساء وجناح كبار السن</option></select>
+    <label for="house-beds">عدد غرف النوم العائلية</label><input type="number" id="house-beds" min="2" max="4" value="3" required>
+    <label for="house-cap">سقف المساحة المغلقة (م²)</label><input type="number" id="house-cap" min="60" max="450" value="205" required>
+    <button class="primary" id="house-run">توليد المساقط ومقارنتها</button>
+  </form>
+  <p role="status" id="house-status"></p><div id="house-results"></div>
+  <a href="?floors=2">فتح رحلة الأرضي والأول والمحرّر</a>
+  </section>
   <nav class="steps" aria-label="رحلة التصميم"><ol><li id="step-input" aria-current="step">الاحتياجات</li><li id="step-review">مراجعة البرنامج</li><li id="step-results">مقارنة المساقط</li></ol></nav>
   <div class="workspace">
     <section class="card" id="input">
@@ -48,6 +60,7 @@
     <p id="status" role="status" aria-live="polite"></p>
   </div>
 </main>
+<script type="module" src="./household.mjs"></script>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>

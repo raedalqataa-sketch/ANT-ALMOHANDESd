@@ -1,0 +1,87 @@
+{
+  "priority": "hospitality",
+  "shared_table": false,
+  "rooms": {
+    "Reception": [
+      38,
+      40
+    ],
+    "Majlis": [
+      56,
+      48
+    ],
+    "Living": [
+      58,
+      52
+    ],
+    "Dining": [
+      46,
+      40
+    ],
+    "Kitchen": [
+      40,
+      36
+    ],
+    "Guest WC": [
+      22,
+      18
+    ],
+    "Private hall": [
+      52,
+      22
+    ],
+    "Bath": [
+      24,
+      23
+    ],
+    "Bedroom 1": [
+      44,
+      42
+    ],
+    "Bedroom 2": [
+      38,
+      40
+    ],
+    "Bedroom 3": [
+      39,
+      37
+    ],
+    "Women": [
+      44,
+      48
+    ],
+    "Elder lobby": [
+      24,
+      26
+    ],
+    "Elder bedroom": [
+      44,
+      40
+    ],
+    "Elder bath": [
+      24,
+      20
+    ],
+    "Family foyer": [
+      38,
+      36
+    ],
+    "Night lobby": [
+      35,
+      20
+    ]
+  },
+  "cap_m2": 285,
+  "forms": [
+    "chamfer",
+    "arc",
+    "polygon"
+  ],
+  "access_from": {
+    "Women": "Family foyer",
+    "Elder lobby": "Family foyer",
+    "Night lobby": "Private hall",
+    "Bedroom 2": "Night lobby",
+    "Bedroom 3": "Night lobby"
+  }
+}
