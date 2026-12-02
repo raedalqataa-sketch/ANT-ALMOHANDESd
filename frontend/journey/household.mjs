@@ -1,7 +1,13 @@
 const el=id=>document.getElementById(id);
-const legacy=new URLSearchParams(location.search).has("floors") || new URLSearchParams(location.search).has("restore");
-el("household").hidden=legacy;
-for(const node of document.querySelectorAll(".steps,.workspace")) node.hidden=!legacy;
+const mode=el("design-mode");
+function switchMode(){
+  const ground=mode.value==="household";
+  el("brief-form").hidden=ground;
+  el("household").hidden=!ground;
+  el("scope-floors").textContent=ground?"دور أرضي":"أرضي وأول";
+}
+mode.onchange=switchMode;
+switchMode();
 const presets={weekly:[3,205],extended:[3,285],economic:[2,160]};
 el("house-program").onchange=()=>{
   [el("house-beds").value,el("house-cap").value]=presets[el("house-program").value];

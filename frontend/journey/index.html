@@ -13,7 +13,21 @@
     <div><p class="eyebrow">استوديو تصميم الفيلا</p><h1>صمّم بيتًا لعائلتك</h1><p>حدّد احتياجات الأسرة، وقارن المساقط، ثم طوّر التصميم الذي يناسبك.</p></div>
     <svg class="blueprint" viewBox="0 0 250 185" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M35 150V65h55V32h120v51h-20v67h-49v-26H97v26ZM90 65v59m0-59h50v59m0-58h50m-93 84h44M35 98h55m50 0h50" stroke-width="2"/><path d="M20 22v144h210M18 30h210M18 152h210M35 16v152M210 16v152" stroke-dasharray="3 5"/><path d="M43 74h38v15H43zm110-30h43v12h-43zm2 67h23v26h-23z" opacity=".55"/></g></svg>
   </section>
-  <section class="card" id="household">
+<nav class="steps" aria-label="رحلة التصميم"><ol><li id="step-input" aria-current="step">الاحتياجات</li><li id="step-review">مراجعة البرنامج</li><li id="step-results">مقارنة المساقط</li></ol></nav>
+  <div class="workspace">
+    <section class="card" id="input">
+      <h2>كيف تتصور فيلتك؟</h2>
+      <label for="design-mode">مسار التصميم</label>
+      <select id="design-mode"><option value="original">الأرضي والأول · الوصف والمراجعة والمحرّر</option><option value="household">دور أرضي · مقارنة التكوينات العائلية</option></select>
+      <form id="brief-form">
+        <label for="name">اسم المشروع</label><input id="name" value="فيلا الأسرة" maxlength="120" required>
+        <label for="description">صف احتياجاتك <small>اختياري</small></label>
+        <textarea id="description" rows="4" maxlength="4000" placeholder="الأرضي: مجلس رجال، حمام ضيوف، صالة عائلية، مطبخ. اكتب الدور الأول في سطر منفصل."></textarea>
+        <p class="input-hint">افصل الفراغات بفواصل. عند ترك الوصف فارغًا يبدأ المشروع ببرنامج الفيلا المرجعية.</p>
+        <label for="children">غرف الأبناء في الدور الأول</label><select id="children"><option value="3">ثلاث غرف</option><option value="2">غرفتان</option></select>
+        <button class="primary" id="prepare">مراجعة البرنامج</button>
+      </form>
+  <section class="card" id="household" hidden>
   <h2>مساقط الدور الأرضي</h2>
   <form id="household-form">
     <label for="house-program">برنامج الأسرة</label>
@@ -23,21 +37,9 @@
     <button class="primary" id="house-run">توليد المساقط ومقارنتها</button>
   </form>
   <p role="status" id="house-status"></p><div id="house-results"></div>
-  <a href="?floors=2">فتح رحلة الأرضي والأول والمحرّر</a>
+  
   </section>
-  <nav class="steps" aria-label="رحلة التصميم"><ol><li id="step-input" aria-current="step">الاحتياجات</li><li id="step-review">مراجعة البرنامج</li><li id="step-results">مقارنة المساقط</li></ol></nav>
-  <div class="workspace">
-    <section class="card" id="input">
-      <h2>كيف تتصور فيلتك؟</h2>
-      <form id="brief-form">
-        <label for="name">اسم المشروع</label><input id="name" value="فيلا الأسرة" maxlength="120" required>
-        <label for="description">صف احتياجاتك <small>اختياري</small></label>
-        <textarea id="description" rows="4" maxlength="4000" placeholder="الأرضي: مجلس رجال، حمام ضيوف، صالة عائلية، مطبخ. اكتب الدور الأول في سطر منفصل."></textarea>
-        <p class="input-hint">افصل الفراغات بفواصل. عند ترك الوصف فارغًا يبدأ المشروع ببرنامج الفيلا المرجعية.</p>
-        <label for="children">غرف الأبناء في الدور الأول</label><select id="children"><option value="3">ثلاث غرف</option><option value="2">غرفتان</option></select>
-        <button class="primary" id="prepare">مراجعة البرنامج</button>
-      </form>
-    </section>
+      </section>
     <section class="card" id="review" hidden>
       <h2 tabindex="-1">راجع برنامج الأسرة</h2>
       <p>يمكنك تعديل الحد الأدنى لمساحة كل فراغ قبل حساب المساقط.</p>
@@ -55,7 +57,7 @@
     </section>
     <aside class="card scope">
       <h2>نطاق هذه الدراسة</h2>
-      <dl><div><dt>الأدوار</dt><dd>أرضي وأول</dd></div><div><dt>الموقع</dt><dd>غير مقيّم</dd></div><div><dt>المخرجات</dt><dd>مسودات للمراجعة المعمارية</dd></div></dl>
+      <dl><div><dt>الأدوار</dt><dd id="scope-floors">أرضي وأول</dd></div><div><dt>الموقع</dt><dd>غير مقيّم</dd></div><div><dt>المخرجات</dt><dd>مسودات للمراجعة المعمارية</dd></div></dl>
     </aside>
     <p id="status" role="status" aria-live="polite"></p>
   </div>
